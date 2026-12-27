@@ -87,7 +87,7 @@ const E=[
 ['3. Piston','Un réservoir cylindrique contient 500 mm d’eau (E = 2,2·10⁹ Pa). Un piston applique 11,3 MPa. Déterminer le déplacement h.',['La section ne change pas (réservoir supposé rigide) : ΔV/V = h/L.'],[R`$\Delta V/V=-Sh/(SL)=-h/L$`,R`$h/L=\Delta p/E$`,R`$h=500\times\frac{11{,}3\cdot10^6}{2{,}2\cdot10^9}=2{,}57$ mm`],'La colonne ne raccourcit que de 0,5 %.'],
 ['4. Pression artérielle','Pression moyenne à la sortie du cœur : 100 mm Hg. Pesanteur seule. 1) Pression à la tête et aux pieds ? 2) Est-elle la même partout debout ? 3) Et allongé ? Tête-cœur 45 cm, cœur-pieds 130 cm, ρ = 1,05·10³ kg/m³.',['Relation fondamentale : p change de ρgh.','Au-dessus du cœur on soustrait, en dessous on ajoute. 1 mm Hg = 133 Pa (cours).'],[R`$p_c=100\times133=13\,300$ Pa`,R`Tête : $p=13300-1050\times9{,}81\times0{,}45=8665$ Pa ≈ 65 mm Hg`,R`Pieds : $p=13300+1050\times9{,}81\times1{,}30=26\,691$ Pa ≈ 201 mm Hg`,'2) Non : elle dépend de l’altitude du point.','3) Allongé, h ≈ 0 : environ 100 mm Hg partout (pertes par frottement négligées).'],'C’est pourquoi on mesure la tension au bras, à hauteur du cœur.']];
 const Z=[['L’unité du module de compressibilité E est :',['Pa','Pa⁻¹','N/m³'],0,'E = 1/χ, une pression.'],['La densité s’exprime en kg/m³.',['Vrai','Faux'],1,'C’est un rapport, sans unité.'],['Dans un liquide au repos, deux points au même niveau ont la même pression.',['Vrai','Faux'],0,'À condition d’être dans le même liquide.'],['Un corps flotte si :',['ρs > ρL','ρs < ρL'],1,'Le volume immergé suffit alors à équilibrer le poids.'],['Quand une conduite horizontale se rétrécit (fluide parfait), la pression :',['augmente','diminue','reste égale'],1,'v augmente, donc p diminue (Venturi).'],['Re = 1500 correspond à un régime :',['laminaire','transitoire','turbulent'],0,'Re < 2000.'],['Eau à 10 m de profondeur : la pression relative vaut environ',['0,1 bar','1 bar','10 bar'],1,'ρgh = 1000 × 9,81 × 10 ≈ 10⁵ Pa.'],['Un fluide avec n < 1 est :',['rhéofluidifiant','rhéoépaississant'],0,'Sa viscosité apparente baisse quand on cisaille.']];
-const U={'Pression (Pa)':{Pa:1,kPa:1e3,MPa:1e6,bar:1e5,atm:101325,'mm Hg':133.32},'Volume (m³)':{'m³':1,L:1e-3,'cm³':1e-6},'Viscosité dynamique (Pa·s)':{'Pa·s':1,Poise:.1},'Viscosité cinématique (m²/s)':{'m²/s':1,Stokes:1e-4},'Débit (m³/s)':{'m³/s':1,'L/s':1e-3}};
+const U={'Pression (Pa)':{Pa:1,kPa:1e3,MPa:1e6,bar:1e5,atm:101325,'mm Hg':133.322,'mCE':9806.65},'Masse volumique (kg/m³)':{'kg/m³':1,'g/L':1,'g/cm³':1e3},'Viscosité dynamique (Pa·s)':{'Pa·s':1,'mPa·s':1e-3,cP:1e-3,Poise:.1},'Viscosité cinématique (m²/s)':{'m²/s':1,'mm²/s':1e-6,cSt:1e-6,Stokes:1e-4},'Débit (m³/s)':{'m³/s':1,'m³/h':1/3600,'L/s':1e-3,'L/min':1e-3/60},'Volume (m³)':{'m³':1,L:1e-3,mL:1e-6,'cm³':1e-6},'Longueur (m)':{m:1,cm:1e-2,mm:1e-3},'Surface (m²)':{'m²':1,'cm²':1e-4,'mm²':1e-6}};
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 const ICO={'Accueil':'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10','Cours':'M5 4h14v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12','Exercices':'M4 20l4-1 11-11-3-3L5 16zM14 7l3 3','Maths':'M17 5H7l6 7-6 7h10','Unités':'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7','Quiz':'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01','Examen':'M9 3h6M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16','Formules':'M4 12h4l3 7 4-14h5','Fiches':'M7 7h13v13H7zM4 16V4h12','Glossaire':'M5 6h14M5 12h14M5 18h9'};
 const P=['Accueil','Cours','Exercices','Maths','Unités','Quiz','Examen','Formules','Fiches','Glossaire'];
@@ -306,6 +306,7 @@ const sansAccent=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCas
 const chercheExos=q=>{q=sansAccent(q);const r=[];for(const s in SER)SER[s].forEach((e,n)=>{if(sansAccent([e[0],e[1],...(DC[s+'-'+n]||[])].join(' ')).includes(q))r.push(`<section class="c"><a href="#Exercices${s>1?'-'+s:''}" onclick="document.querySelector('#q').value='';setTimeout(view)">${NOMS[s]}, exercice ${e[0]}</a></section>`)});return r.length?'<h2>Dans les exercices</h2>'+r.join(''):''};
 function view(){const [p='Accueil',i]=decodeURIComponent(location.hash.slice(1)).split('-');let h='';
 $('#nav').innerHTML=P.map(x=>`<a href="#${x}" class="${x==p||(x=='Accueil'&&!P.includes(p)&&!INFO[p])?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[x]}"/></svg>${x}</a>`).join('');document.body.classList.remove('open');
+$('footer').hidden=!(p=='Accueil'||(!P.includes(p)&&!INFO[p]));
 const n=C.filter((c,k)=>S.done[k]).length,list=C.map((c,k)=>`<section class="c"><a href="#Cours-${k}">${c[0]}</a> ${S.done[k]?'✓ étudié':''}</section>`).join('');
 if(p=='Cours'&&C[i]){const c=C[i];S.last=+i;save();h=`<h1>${c[0]}</h1><p>${c[1]}</p>${original(+i)}${tableaux(+i)}${i==2?abaques():''}<section class="c tip"><p><b>L’image à garder.</b> ${X[i][0]}</p><p><b>La méthode.</b> ${X[i][1]}</p><p><b>Le piège.</b> ${X[i][2]}</p></section><h2>Définitions</h2><section class="c">${D[i].map(d=>`<p><b>${d[0]}</b> : ${d[1]}</p>`).join('')}</section>${i==0?DET:i==1?DET2:i==2?DET3+DET4+DET5:i==3?DET6:DET7}<h2>À retenir</h2><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul>`;
 if(i==1)h+=`<section class="c"><b>Schéma : la pression croît avec la profondeur</b><br><svg viewBox="0 0 300 150" width="100%" style="max-width:420px" fill="currentColor"><rect x="30" y="30" width="160" height="110" fill="#48b8d0" opacity=".3"/><path d="M30 10V140H190V10M30 30H190" stroke="currentColor" fill="none"/><circle cx="80" cy="45" r="4"/><text x="90" y="50">A : pA</text><circle cx="80" cy="115" r="4"/><text x="90" y="120">B : pA + ρgh</text><path d="M55 45V115" stroke="currentColor"/><text x="40" y="85">h</text></svg></section>`;
@@ -319,7 +320,7 @@ else if(p=='Fiches')h=fiches();
 else if(p=='Glossaire')h=glossaire();
 else if(p=='Maths')h=MATHS;
 else if(p=='Unités')h=`<h1>Convertisseur</h1><section class="c"><select id="g">${Object.keys(U).map(k=>`<option>${k}</option>`)}</select><p><input id="x" type="number" value="1"> <select id="a"></select> vers <select id="b"></select></p><h2 id="r"></h2></section><p class="m">Piège fréquent : 1 cm³ = 10⁻⁶ m³, et non 10⁻² m³.</p>`;
-else if(p=='Quiz')h='<h1>Quiz</h1><p><a href="#Quiz">Facile</a> | <a href="#Quiz-2">Formules et compréhension</a> | <a href="#Quiz-3">Calculs</a> | <a href="#Quiz-4">Tout le cours</a></p>'+(Q=tirage(i==4?Z4:i==3?Z3:i==2?Z2:Z)).map((z,k)=>`<section class="c"><p>${z[0]}</p>${z[1].map((o,j)=>`<button data-z="${k}" data-j="${j}">${o}</button> `).join('')}<p id="z${k}"></p></section>`).join('')+`<p><button id="neuf">🔀 Nouveau tirage</button></p><p id="sc"></p><p class="m">Derniers scores : ${S.hist.join(', ')||'aucun'}</p>`;
+else if(p=='Quiz')h=`<h1>Quiz</h1><p class="tabs">${['Facile','Formules et compréhension','Calculs','Tout le cours'].map((t,k)=>`<a href="#Quiz${k?'-'+(k+1):''}" class="${(+i||1)==k+1?'on':''}" ${(+i||1)==k+1?'aria-current="page"':''}>${t}</a>`).join('')}</p>`+(Q=tirage(i==4?Z4:i==3?Z3:i==2?Z2:Z)).map((z,k)=>`<section class="c"><p>${z[0]}</p>${z[1].map((o,j)=>`<button data-z="${k}" data-j="${j}">${o}</button> `).join('')}<p id="z${k}"></p></section>`).join('')+`<p><button id="neuf">🔀 Nouveau tirage</button></p><p id="sc"></p><p class="m">Derniers scores : ${S.hist.join(', ')||'aucun'}</p>`;
 else if(p=='Formules')h='<h1>Formules</h1><p class="m">Vos favoris apparaissent en premier.</p><p><button id="imp">🖨️ Imprimer la fiche</button></p><div class="fiche">'+C.flatMap((c,i)=>c[3].map((f,k)=>[f,i+'.'+k])).sort((a,b)=>!!S.fav[b[1]]-!!S.fav[a[1]]).map(x=>form(...x)).join('')+'</div>';
 else if(INFO[p])h=`<h1>${INFO[p][0]}</h1><section class="c">${INFO[p][1]}</section>`;
 else h=`<section class="hero"><div class="in"><h1>Mécanique des fluides M2</h1><p>Toute votre révision au même endroit : le cours complet, les exercices des séries de TD corrigés pas à pas, les formules, les fiches, les quiz et un examen blanc pour vous préparer.</p><p class="cta"><a class="p" href="#Cours-0">Commencer le cours</a><a href="#Exercices">Voir les exercices</a></p></div><canvas id="an" data-m="0"></canvas></section><section class="c"><h3 style="margin-top:0">Ce que vous y trouvez</h3><p class="m">Les cinq chapitres avec les figures du cours original.</p><p class="m">5 séries de TD avec indices et correction détaillée.</p><p class="m">Formules, convertisseur, fiches et quiz.</p></section><section class="c tip"><b>Par où commencer ?</b><ol><li><a href="#Cours-0">Lisez un chapitre et manipulez sa simulation</a></li><li><a href="#Exercices">Essayez un exercice avant d’ouvrir la correction</a></li><li><a href="#Quiz">Vérifiez avec le quiz</a></li></ol></section><p>${n} chapitre(s) étudié(s) sur 5 (${n*20} %)</p><progress max="5" value="${n}"></progress>${S.last!=null?`<p><a href="#Cours-${S.last}">Reprendre : ${C[S.last][0]}</a></p>`:''}${list}<p><a href="#Exercices">Série 1 corrigée</a>, <a href="#Exercices-2">série 2 corrigée</a>, <a href="#Exercices-3">série 3 corrigée</a>, <a href="#Exercices-4">séries 4 et 4-Bis</a>, <a href="#Exercices-6">série 5</a> et <a href="#Formules">formules</a></p>`;
@@ -434,6 +435,24 @@ header,#bas{background:color-mix(in srgb,var(--card) 62%,transparent)!important;
 header input[type=search]{background:color-mix(in srgb,var(--card) 40%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);box-shadow:0 6px 18px -10px rgba(0,0,0,.35);border-radius:12px}.res{cursor:pointer}.res:hover{border-color:var(--acc)}mark{background:#ffd866;color:#111;border-radius:3px}.vise{outline:3px solid var(--acc);outline-offset:3px}
 .sign{flex-basis:100%;text-align:right;font-size:.85rem;letter-spacing:.04em;opacity:.8}.sign em{font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--acc)}
 @media print{#bas,#top,.exnav,.fermer{display:none!important}body{padding-bottom:0}}
+footer[hidden]{display:none!important}
+#pan,.rub{display:none}
+@media(max-width:760px){
+#tg{display:none!important}
+#pan:not([hidden]){display:flex;position:fixed;inset:0;z-index:19;align-items:flex-end;background:rgba(0,0,0,.55);padding:0 10px calc(74px + env(safe-area-inset-bottom))}
+#pan .tuiles{width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tuiles a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:13px}
+.tuiles a.on{color:var(--acc);border-color:var(--acc)}
+.tuiles svg{width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rub{display:block}.rub h3{margin:0 0 12px}
+#bas button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;line-height:inherit;border:0;background:none;color:var(--mut);border-radius:10px}
+#bas button.on,#bas button[aria-expanded=true]{color:var(--acc);font-weight:700}
+}
+@media(min-width:761px){
+#g,#a,#b{-webkit-appearance:none;appearance:none;padding-right:40px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2392adb9' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+#g{min-width:270px}
+}
 </style>
 <div id="bas" aria-label="Navigation rapide"></div>
 <button id="top" type="button" aria-label="Retour en haut" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6M6 18l6-6 6 6"/></svg><span>Haut</span></button>
@@ -446,10 +465,22 @@ q.placeholder='Rechercher';
 sb.addEventListener('click',()=>{if(document.body.classList.toggle('rech'))q.focus()});
 top_.addEventListener('click',()=>scrollTo(0,0));
 addEventListener('scroll',()=>{top_.hidden=scrollY<600},{passive:true});
+const pan=document.createElement('div');pan.id='pan';pan.hidden=true;document.body.append(pan);
+const fermer=()=>{pan.hidden=true;document.getElementById('mn')?.setAttribute('aria-expanded','false')};
+pan.addEventListener('click',e=>{if(e.target===pan||e.target.closest('a'))fermer()});
+addEventListener('keydown',e=>{if(e.key==='Escape')fermer()});
+addEventListener('hashchange',fermer);
+bas.addEventListener('click',e=>{const b=e.target.closest('#mn');if(!b){fermer();return}pan.hidden=!pan.hidden;b.setAttribute('aria-expanded',!pan.hidden)});
+const liens=l=>l.map(n=>document.querySelector('#nav a[href="#'+n+'"]')?.outerHTML||'').join('');
 const base=show;
 show=function(h){
  base(h);
- bas.innerHTML=['Accueil','Cours','Exercices','Quiz','Examen'].map(n=>{const a=document.querySelector('#nav a[href="#'+n+'"]');return a?a.outerHTML:''}).join('');
+ const autres=['Examen','Formules','Fiches','Maths','Unités','Glossaire'];
+ bas.innerHTML=liens(['Accueil','Cours','Exercices','Quiz'])+'<button id="mn" type="button" aria-expanded="false" aria-controls="pan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>';
+ if(autres.includes(decodeURIComponent(location.hash.slice(1)).split('-')[0]))bas.querySelector('#mn').className='on';
+ pan.innerHTML='<div class="tuiles">'+liens(autres)+'</div>';fermer();
+ const hero=document.querySelector('#v .hero');
+ if(hero)hero.insertAdjacentHTML('afterend','<section class="c rub"><h3>Toutes les rubriques</h3><div class="tuiles">'+liens(['Cours','Exercices','Quiz',...autres])+'</div></section>');
  const v=document.getElementById('v'),ex=[];
  v.querySelectorAll('details').forEach(d=>{
   const s=d.querySelector(':scope>summary');
